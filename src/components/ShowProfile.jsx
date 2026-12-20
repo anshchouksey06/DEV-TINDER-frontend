@@ -7,8 +7,9 @@ import { BASE_URL } from '../utils/constant';
 const ShowProfile =  () => {
   const handleProfileRequest=async()=>{
     try{
-    const getData= await axios.get(BASE_URL+"/user/profile,{}",{withCredentials:true});
-    console.log(data)
+    const res= await axios.get(BASE_URL+"/user/profile/view",{},{withCredentials:true});
+    console.log(res?.data?.data);
+   
 
     }
     catch(err){

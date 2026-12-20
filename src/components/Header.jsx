@@ -4,9 +4,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { BASE_URL } from '../utils/constant';
 import { removeUser } from '../utils/userSlice';
-import { Body } from './Body';
 
-const Header = () => {
+
+const Header = () => { 
 
     const user = useSelector((store) => store.user);
     const navigate = useNavigate();
@@ -37,9 +37,14 @@ const Header = () => {
         navigate("/Body");
     };
 
+      const handleProfileRequest = () => {
+        setShowMenu(false);
+        navigate("/ConnectionsRequest");
+    };
+
     const handleView = () => {
         setShowMenu(false);
-        navigate("/connections");
+      
     };
 
     return (
@@ -78,6 +83,14 @@ const Header = () => {
                                     className='p-2 hover:bg-gray-200 rounded-md text-left'>
                                     Edit Profile
                                 </button>
+
+
+
+                                <button onClick={handleProfileRequest}
+                                    className='p-2 hover:bg-gray-200 rounded-md text-left'>
+                                  profile Requests
+                                </button>
+
 
                                 <button onClick={handleLogout}
                                     className='p-2 hover:bg-red-100 text-red-600 rounded-md text-left'>
