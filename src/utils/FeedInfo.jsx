@@ -4,7 +4,7 @@ const DEFAULT_PHOTO = "https://geographyandyou.com/images/user-profile.png";
 
 const capitalize = (s = "") => s.charAt(0).toUpperCase() + s.slice(1);
 
-const FeedInfo = ({ user, isTop, onAction }) => {
+const FeedInfo = ({ user, isTop, onAction  ,onActionAccepted}) => {
   const { firstName, lastName, age, gender, photoUrl, skills, about } = user;
 
   return (
@@ -52,7 +52,7 @@ const FeedInfo = ({ user, isTop, onAction }) => {
               ✕
             </button>
             <button
-              onClick={onAction}
+              onClick={onActionAccepted}
               className="w-14 h-14 rounded-full bg-rose-500 text-2xl text-white hover:bg-rose-600 cursor-pointer"
             >
               ♥

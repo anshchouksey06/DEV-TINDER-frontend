@@ -46,6 +46,11 @@ const Header = () => {
         setShowMenu(false);
       
     };
+    const handleConnection=()=>{
+          setShowMenu(false);
+        navigate("/Connections");
+
+    }
 
     return (
         <div className='fixed top-0 left-0 flex w-full h-20 bg-gray-900 text-white items-center justify-between'>
@@ -89,6 +94,14 @@ const Header = () => {
                                 <button onClick={handleProfileRequest}
                                     className='p-2 hover:bg-gray-200 rounded-md text-left'>
                                   profile Requests
+                                </button>
+
+                               
+
+
+                                <button onClick={handleConnection}
+                                    className='p-2 hover:bg-red-100 text-red-600 rounded-md text-left'>
+                                    Connections
                                 </button>
 
 

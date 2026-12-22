@@ -13,9 +13,9 @@ import { addUser } from "./utils/userSlice";
 
 import { Body } from "./components/Body";
 import Profile from "./components/Profile";
-import Requests from "./components/Requests";
-import ConnectionsRequest from "./components/ConnectionsRequest";
 
+import ConnectionsRequest from "./components/ConnectionsRequest";
+import Connections from "./components/Connections";
 export const App = () => {
     const dispatch = useDispatch();
     const user = useSelector((store) => store.user);
@@ -56,7 +56,7 @@ export const App = () => {
                         <Route path="/Body" element={<Body />} />
                         <Route path="/ConnectionsRequest" element={<ConnectionsRequest />} />
                         <Route path="/profile" element={<Profile />} />
-                        <Route path="/requests" element={<Requests/>} />
+                         <Route path="/Connections" element={<Connections/>} />
                     </Route>
 
                     <Route path="*" element={<Navigate to="/" replace />} />

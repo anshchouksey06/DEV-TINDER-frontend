@@ -9,7 +9,7 @@ const requestslice=createSlice({
              return action.payload;
         },
         removerequest:(state,action)=>{
-          return state.filter((senderid)=>action.payload!==senderid)
+          return state.filter((request)=>request._id!==action.payload)
         }
          
     }

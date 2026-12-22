@@ -2,8 +2,9 @@ import axios from "axios";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { BASE_URL } from "../utils/constant";
-import { addfeed, removeUserFromFeed } from "../utils/feedSlice";
+import { addfeed, removeFeed, removeUserFromFeed } from "../utils/feedSlice";
 import FeedInfo from "../utils/FeedInfo";
+import { addConnection } from "../utils/AllConnections";
 
 export const Body = () => {
   const dispatch = useDispatch();
@@ -22,6 +23,7 @@ export const Body = () => {
   };
 
   useEffect(() => {
+    dispatch(removeFeed());
     callFeedApi();
   }, []);
 
@@ -29,7 +31,28 @@ export const Body = () => {
   const handleAction = (userId) => {
     dispatch(removeUserFromFeed(userId));
   };
+  const handlecceptedAction=async (senderid)=>{
+  
+  console.log("Accept clicked:", senderid);
 
+  try {
+    const res = await axios.post(
+      `${BASE_URL}/user/send/interested/${senderid}`,
+      {},
+      { withCredentials: true }
+    );
+
+    console.log("API Response:", res.data);
+
+    dispatch(addConnection(res.data.data));
+    dispatch(removeUserFromFeed(senderid));
+
+  } catch (err) {
+    console.log("Error:", err);
+    console.log("Response:", err.response?.data);
+    console.log("Status:", err.response?.status);
+  }
+};
   if (!feed) return <p className="text-white p-6">Loading...</p>;
   if (feed.length === 0)
     return <p className="text-white p-6">No more users to show.</p>;
@@ -54,6 +77,7 @@ export const Body = () => {
               user={user}
               isTop={index === 0}
               onAction={() => handleAction(user._id)}
+              onActionAccepted={()=>handlecceptedAction(user._id)}
             />
           </div>
         ))}

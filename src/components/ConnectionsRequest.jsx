@@ -145,12 +145,12 @@ const ConnectionsRequest = () => {
 
               <div
                 key={data._id}
-                className="group relative bg-[#102c20] border border-emerald-800/40 rounded-3xl overflow-hidden hover:border-[#ff1493]/60 hover:-translate-y-2 transition-all duration-300 shadow-xl"
+                className="group relative bg-linear-to-r from-[#100339] via-[#250c03] to-[#0f0f00] rounded-3xl overflow-hidden hover:border-[#ff1493]/60 hover:-translate-y-2 transition-all duration-300 shadow-xl"
               >
 
                 {/* Gradient Background */}
 
-                <div className="h-28 bg-linear-to-r from-[#14532d] via-[#166534] to-[#064e3b] opacity-90"></div>
+                <div className="h-28 ] opacity-90"></div>
 
                 {/* Profile Image */}
 
