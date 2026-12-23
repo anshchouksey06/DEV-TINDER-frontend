@@ -1,103 +1,90 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 import { BASE_URL } from "../utils/constant";
 import { addConnection } from "../utils/AllConnections";
 
+const avatarColors = [
+  "bg-violet-600",
+  "bg-pink-600",
+  "bg-sky-600",
+  "bg-emerald-600",
+  "bg-amber-600",
+];
+
 const Connections = () => {
   const dispatch = useDispatch();
 
-  // Get accepted connections from Redux
-  const connections = useSelector(
-    (store) => store.AllConnections
-  );
+  // Key matches the store: Connections: AllConnectionsReducer
+  const connections = useSelector((store) => store.Connections);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
 
-  // Fetch connections
-  const appConnections = async () => {
+  const fetchConnections = async () => {
     try {
       setLoading(true);
       setError("");
 
-      const res = await axios.get(
-        BASE_URL + "/user/view/accepted",
-        { withCredentials: true }
-      );
+      const res = await axios.get(BASE_URL + "/user/view/accepted", {
+        withCredentials: true,
+      });
 
-      dispatch(addConnection(res?.data?.data || []));
-
+      const list = res.data?.data;
+      dispatch(addConnection(Array.isArray(list) ? list : []));
     } catch (err) {
       console.error("Connection Error:", err);
-      setError("Unable to load connections.");
+      setError("Unable to load your connections. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    appConnections();
+    fetchConnections();
   }, []);
 
-  // Generate initials
-  const getInitials = (firstName, lastName) => {
-    return `${firstName?.[0] || ""}${lastName?.[0] || ""}`.toUpperCase();
-  };
+  const fullName = (person) =>
+    `${person.firstName || ""} ${person.lastName || ""}`.trim();
 
-  const gradients = [
-    "from-purple-500 to-indigo-600",
-    "from-pink-500 to-rose-600",
-    "from-blue-500 to-cyan-600",
-    "from-orange-500 to-red-600",
-    "from-emerald-500 to-teal-600",
-    "from-violet-500 to-purple-600",
-  ];
+  const filtered = connections.filter((person) =>
+    fullName(person).toLowerCase().includes(search.trim().toLowerCase())
+  );
 
   return (
     <div className="min-h-screen bg-[#0b1120] text-white px-4 py-10 sm:px-8">
-
-      <div className="max-w-7xl mx-auto">
-
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="mb-10">
-
-          <p className="text-purple-400 font-semibold text-sm uppercase tracking-widest">
-            Your Network
-          </p>
-
-          <h1 className="text-3xl sm:text-4xl font-bold mt-2">
-            My Connections
-          </h1>
-
-          <p className="text-gray-400 mt-2">
-            Explore and manage people in your network.
-          </p>
-
-          <div className="mt-6 inline-flex items-center gap-4 bg-[#151e30] border border-gray-800 rounded-xl p-5">
-
-            <div className="text-3xl">👥</div>
-
-            <div>
-              <p className="text-gray-400 text-sm">
-                Total Connections
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-bold">My connections</h1>
+            {!loading && !error && (
+              <p className="text-gray-400 mt-2">
+                {connections.length}{" "}
+                {connections.length === 1 ? "person" : "people"} in your network
               </p>
-
-              <h2 className="text-2xl font-bold">
-                {connections?.length || 0}
-              </h2>
-            </div>
-
+            )}
           </div>
 
+          {connections.length > 0 && (
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by name"
+              aria-label="Search connections by name"
+              className="w-full sm:w-72 bg-[#151e30] border border-gray-700 rounded-lg px-4 py-2 outline-none focus:border-purple-500"
+            />
+          )}
         </div>
 
         {/* Loading */}
         {loading && (
-          <div className="flex justify-center py-20">
-            <div className="w-12 h-12 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
+          <div className="flex justify-center py-20" role="status" aria-label="Loading">
+            <div className="w-12 h-12 border-4 border-purple-500 border-t-transparent rounded-full animate-spin" />
           </div>
         )}
 
@@ -105,124 +92,84 @@ const Connections = () => {
         {!loading && error && (
           <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-6 text-center">
             <p className="text-red-400">{error}</p>
-
             <button
-              onClick={appConnections}
+              onClick={fetchConnections}
               className="mt-4 bg-purple-600 hover:bg-purple-700 px-5 py-2 rounded-lg"
             >
-              Try Again
+              Try again
             </button>
           </div>
         )}
 
-        {/* Connection Cards */}
-        {!loading && !error && connections?.length > 0 && (
+        {/* Empty */}
+        {!loading && !error && connections.length === 0 && (
+          <div className="bg-[#151e30] border border-gray-800 rounded-2xl p-12 text-center">
+            <h2 className="text-2xl font-bold">No connections yet</h2>
+            <p className="text-gray-400 mt-3">
+              Send requests from your feed to grow your network.
+            </p>
+            <Link
+              to="/Body"
+              className="inline-block mt-6 bg-purple-600 hover:bg-purple-700 px-5 py-2 rounded-lg"
+            >
+              Find people
+            </Link>
+          </div>
+        )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {/* No search match */}
+        {!loading && !error && connections.length > 0 && filtered.length === 0 && (
+          <p className="text-gray-400 text-center py-12">
+            No one matches “{search}”.
+          </p>
+        )}
 
-            {connections.map((person, index) => (
-
-              <div
+        {/* List */}
+        {!loading && !error && filtered.length > 0 && (
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filtered.map((person, index) => (
+              <li
                 key={person._id}
-                className="bg-[#151e30] border border-gray-800 rounded-2xl overflow-hidden hover:border-purple-500/60 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-900/20 transition-all duration-300"
+                className="flex items-center gap-4 bg-[#151e30] border border-gray-800 rounded-2xl p-4 hover:border-purple-500/60 transition-colors"
               >
-
-                {/* Gradient Top */}
-                <div className={`h-2 bg-gradient-to-r ${gradients[index % gradients.length]}`}></div>
-
-                <div className="p-6">
-
-                  {/* Profile */}
-                  <div className="flex items-center gap-4">
-
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${gradients[index % gradients.length]} flex items-center justify-center text-2xl font-bold`}>
-                      {getInitials(person.firstName, person.lastName)}
-                    </div>
-
-                    <div>
-                      <h2 className="text-xl font-bold capitalize">
-                        {person.firstName} {person.lastName}
-                      </h2>
-
-                      <p className="text-gray-400 text-sm mt-1">
-                        Connection #{index + 1}
-                      </p>
-                    </div>
-
+                {person.photoUrl ? (
+                  <img
+                    src={person.photoUrl}
+                    alt={fullName(person)}
+                    className="w-16 h-16 shrink-0 rounded-full object-cover"
+                  />
+                ) : (
+                  <div
+                    className={`w-16 h-16 shrink-0 rounded-full flex items-center justify-center text-xl font-bold uppercase ${
+                      avatarColors[index % avatarColors.length]
+                    }`}
+                  >
+                    {person.firstName?.[0]}
+                    {person.lastName?.[0]}
                   </div>
+                )}
 
-                  <div className="border-t border-gray-800 my-6"></div>
-
-                  {/* User Information */}
-                  <div className="space-y-4">
-
-                    <div className="flex justify-between">
-                      <span className="text-gray-400 text-sm">First Name</span>
-                      <span className="font-medium capitalize">{person.firstName}</span>
-                    </div>
-
-                    <div className="flex justify-between">
-                      <span className="text-gray-400 text-sm">Last Name</span>
-                      <span className="font-medium capitalize">{person.lastName}</span>
-                    </div>
-
-                    <div className="flex justify-between">
-                      <span className="text-gray-400 text-sm">Age</span>
-                      <span className="font-medium">{person.age} years</span>
-                    </div>
-
-                    <div className="flex justify-between">
-                      <span className="text-gray-400 text-sm">Status</span>
-
-                      <span className="text-green-400 text-sm">
-                        ● Connected
-                      </span>
-                    </div>
-
-                  </div>
-
-                  {/* User ID */}
-                  <div className="mt-6 bg-[#0b1120] border border-gray-800 rounded-xl p-3">
-
-                    <p className="text-gray-500 text-xs mb-2">
-                      USER ID
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-lg font-semibold capitalize truncate">
+                    {fullName(person)}
+                  </h2>
+                  {(person.age || person.gender) && (
+                    <p className="text-gray-400 text-sm capitalize">
+                      {[person.age && `${person.age} years`, person.gender]
+                        .filter(Boolean)
+                        .join(", ")}
                     </p>
-
-                    <p className="text-gray-300 text-xs font-mono break-all">
-                      {person._id}
-                    </p>
-
-                  </div>
-
+                  )}
+                  {person.about && (
+                    <p className="text-gray-500 text-sm truncate">{person.about}</p>
+                  )}
                 </div>
 
-              </div>
-
+                <span className="text-green-400 text-sm shrink-0">Connected</span>
+              </li>
             ))}
-
-          </div>
-
+          </ul>
         )}
-
-        {/* Empty State */}
-        {!loading && !error && connections?.length === 0 && (
-
-          <div className="bg-[#151e30] border border-gray-800 rounded-2xl p-12 text-center">
-
-            <div className="text-6xl mb-5">👥</div>
-
-            <h2 className="text-2xl font-bold">
-              No Connections Found
-            </h2>
-
-            <p className="text-gray-400 mt-3">
-              Start connecting with people to grow your network!
-            </p>
-
-          </div>
-
-        )}
-
       </div>
     </div>
   );

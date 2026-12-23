@@ -44,6 +44,7 @@ const Header = () => {
 
     const handleView = () => {
         setShowMenu(false);
+        navigate("/profile")
       
     };
     const handleConnection=()=>{
