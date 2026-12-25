@@ -148,7 +148,7 @@ const ConnectionsRequest = () => {
                 className="group relative bg-linear-to-r from-[#100339] via-[#250c03] to-[#0f0f00] rounded-3xl overflow-hidden hover:border-[#ff1493]/60 hover:-translate-y-2 transition-all duration-300 shadow-xl"
               >
 
-                {/* Gradient Background */}
+                
 
                 <div className="h-28 ] opacity-90"></div>
 

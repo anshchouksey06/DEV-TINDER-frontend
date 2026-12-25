@@ -10,11 +10,12 @@ export const Body = () => {
   const feed = useSelector((store) => store.feed);
 
   const callFeedApi = async () => {
+    console.log("called api for feed")
     try {
       const res = await axios.get(BASE_URL + "/user/feed", {
         withCredentials: true,
       });
-      dispatch(addfeed(res.data.data));
+      dispatch(addfeed(res?.data?.data));
     } catch (err) {
       console.log("Feed error:", err.response?.data || err.message);
     }

@@ -34,7 +34,7 @@ const Header = () => {
 
     const handleProfile = () => {
         setShowMenu(false);
-        navigate("/Body");
+        navigate("/UpdateProfile");
     };
 
       const handleProfileRequest = () => {
@@ -52,9 +52,12 @@ const Header = () => {
         navigate("/Connections");
 
     }
+    const handleFeed=()=>{
+     navigate("/Body")
+    }
 
     return (
-        <div className='fixed top-0 left-0 flex w-full h-20 bg-gray-900 text-white items-center justify-between'>
+        <div className='fixed top-0 left-0 flex w-full h-20 bg-linear-to-r from-[#090909] via-[#242424] to-[#111111] text-white border-b border-white/10 shadow-lg  items-center justify-between'>
 
             <div className='flex m-2 p-2 gap-x-2'>
                 👩‍💻
@@ -63,8 +66,15 @@ const Header = () => {
 
             <div className='mr-10 flex items-center gap-x-8'>
 
-                <button className='px-3 py-1 border-2 border-rose-400 rounded-full'>
-                    {user ? "Logged In" : "Logged Out"}
+                <button  onClick={handleFeed} className='px-6 py-3 rounded-xl
+  bg-linear-to-r
+  from-[#a89070] via-[#806849] to-[#665039]
+  text-white font-semibold
+  shadow-lg
+  hover:brightness-110
+  active:scale-95
+  transition-all duration-300 cursor-pointer'>
+                    {user ? "feed" : "logged out"}
                 </button>
 
                 {user && (

@@ -6,7 +6,7 @@ const Profile = () => {
 
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#071b13] text-emerald-100/60">
+      <div className="flex min-h-screen items-center justify-center bg-[#171717] text-[#c4b5a5]/70">
         Loading your profile…
       </div>
     )
@@ -15,16 +15,23 @@ const Profile = () => {
   const { firstName, lastName, age, gender, skills = [], photoUrl } = user
 
   return (
-    <main className="min-h-screen bg-[#071b13] px-5 py-10 text-white">
+    <main className="min-h-screen 
+      bg-linear-to-br
+      from-[#171717]
+      via-[#262522]
+      to-[#111111]
+      px-5 py-10 text-[#f5f0e8]">
+
       <div className="mx-auto mb-8 max-w-4xl text-center">
         <h1 className="text-3xl font-bold md:text-5xl">
-          Your <span className="text-[#ff1493]">Profile</span>
+          Your <span className="text-[#b89b76]">Profile</span>
         </h1>
-        <p className="mt-3 text-emerald-100/60">This is how other developers see you.</p>
+        <p className="mt-3 text-[#c4b5a5]/70">This is how other developers see you.</p>
       </div>
 
-      <article className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-emerald-800/50 bg-linear-to-br from-[#100339] via-[#250c03] to-[#0f0f00] shadow-xl md:grid-cols-[2fr_3fr]">
-        <div className="relative min-h-96 bg-[#102c20]">
+      <article className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-[#78664f]/40 bg-linear-to-br from-[#a8a29e] via-[#78716c] to-[#57534e] shadow-xl md:grid-cols-[2fr_3fr]">
+
+        <div className="relative min-h-96 bg-[#57534e]">
           {photoUrl ? (
             <img
               src={photoUrl}
@@ -32,7 +39,7 @@ const Profile = () => {
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-7xl font-bold">
+            <div className="absolute inset-0 flex items-center justify-center text-7xl font-bold text-[#292524]">
               {firstName?.[0]}
               {lastName?.[0]}
             </div>
@@ -40,35 +47,35 @@ const Profile = () => {
         </div>
 
         <div className="p-8 md:p-10">
-          <h2 className="break-words text-4xl font-bold capitalize">
+          <h2 className="wrap-break-word text-4xl font-bold capitalize text-[#1c1917]">
             {firstName} {lastName}
           </h2>
 
           {(age || gender) && (
-            <p className="mt-2 capitalize text-emerald-100/60">
+            <p className="mt-2 capitalize text-[#292524]/80">
               {[age && `${age} years old`, gender].filter(Boolean).join(', ')}
             </p>
           )}
 
-          <h3 className="mt-8 font-semibold text-[#ff69b4]">About</h3>
-          <p className="mt-2 leading-7 text-emerald-50/80">
+          <h3 className="mt-8 font-semibold text-[#493c2d]">About</h3>
+          <p className="mt-2 leading-7 text-[#292524]">
             {user.about || 'No information available.'}
           </p>
 
-          <h3 className="mt-8 font-semibold text-[#ff69b4]">Skills</h3>
+          <h3 className="mt-8 font-semibold text-[#493c2d]">Skills</h3>
           {skills.length > 0 ? (
             <ul className="mt-3 flex flex-wrap gap-2">
               {skills.map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-sm text-emerald-300"
+                  className="rounded-full border border-[#665039]/40 bg-[#292524]/15 px-4 py-1.5 text-sm text-[#292524]"
                 >
                   {skill}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-emerald-100/60">No skills added yet.</p>
+            <p className="mt-2 text-[#292524]/70">No skills added yet.</p>
           )}
         </div>
       </article>

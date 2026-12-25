@@ -16,6 +16,7 @@ import Profile from "./components/Profile";
 
 import ConnectionsRequest from "./components/ConnectionsRequest";
 import Connections from "./components/Connections";
+import UpdateProfile from "./components/UpdateProfile";
 export const App = () => {
     const dispatch = useDispatch();
     const user = useSelector((store) => store.user);
@@ -57,6 +58,7 @@ export const App = () => {
                         <Route path="/ConnectionsRequest" element={<ConnectionsRequest />} />
                         <Route path="/profile" element={<Profile />} />
                          <Route path="/Connections" element={<Connections/>} />
+                            <Route path="UpdateProfile" element={<UpdateProfile/>} />
                     </Route>
 
                     <Route path="*" element={<Navigate to="/" replace />} />
