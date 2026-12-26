@@ -3,16 +3,19 @@ import React, { useEffect, useState } from "react";
 import { BASE_URL } from "../utils/constant";
 import { useDispatch, useSelector } from "react-redux";
 import { allrequest, removerequest } from "../utils/requestslice";
-import { addConnection } from "../utils/AllConnections";
 
 const ConnectionsRequest = () => {
 
   const dispatch = useDispatch();
   const connection = useSelector((store) => store.request || []);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [reviewing, setReviewing] = useState(null);
 
   // Fetch all incoming connection requests
   const allRequestToUser = async () => {
+    setLoading(true);
+    setError("");
     try {
       const res = await axios.get(
         BASE_URL + "/user/view/request",
@@ -23,7 +26,7 @@ const ConnectionsRequest = () => {
       dispatch(allrequest(requests));
 
     } catch (err) {
-      console.log("Error fetching requests:", err);
+      setError("Unable to load connection requests. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -31,21 +34,22 @@ const ConnectionsRequest = () => {
 
   // Accept or reject connection request
   const reviewConnectionRequest = async (status, senderid, requestId) => {
+    if (reviewing) return;
+    setReviewing(requestId);
+    setError("");
     try {
-      const res = await axios.post(
+      await axios.post(
         `${BASE_URL}/user/review/${status}/${senderid}`,
         {},
         { withCredentials: true }
       );
 
-      if (status === "accepted") {
-        dispatch(addConnection(res?.data?.data));
-      }
-
       dispatch(removerequest(requestId));
 
     } catch (err) {
-      console.log("Review request error:", err);
+      setError("Unable to review this request. Please try again.");
+    } finally {
+      setReviewing(null);
     }
   };
 
@@ -56,7 +60,7 @@ const ConnectionsRequest = () => {
   // Loading screen
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#071b13] flex justify-center items-center">
+      <div className="bg-[#071b13] flex justify-center items-center">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-[#ff1493] border-t-transparent rounded-full animate-spin mx-auto"></div>
 
@@ -68,9 +72,18 @@ const ConnectionsRequest = () => {
     );
   }
 
+  if (error && connection.length === 0) {
+    return <div className="bg-[#071b13] text-white p-6">
+      <p role="alert">{error}</p>
+      <button onClick={allRequestToUser}>Try again</button>
+    </div>;
+  }
+
   return (
 
-    <div className="min-h-screen bg-[#071b13] text-white px-5 py-10">
+    <div className="bg-[#071b13] text-white px-5 py-10">
+
+      {error && <p role="alert" className="text-red-300">{error}</p>}
 
       {/* Heading Section */}
 
@@ -231,6 +244,7 @@ const ConnectionsRequest = () => {
                   <div className="flex gap-3 mt-7">
 
                     <button
+                      disabled={reviewing !== null}
                       onClick={() =>
                         reviewConnectionRequest(
                           "accepted",
@@ -244,6 +258,7 @@ const ConnectionsRequest = () => {
                     </button>
 
                     <button
+                      disabled={reviewing !== null}
                       onClick={() =>
                         reviewConnectionRequest(
                           "rejected",

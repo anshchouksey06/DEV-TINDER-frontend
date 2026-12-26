@@ -57,16 +57,16 @@ const Header = () => {
     }
 
     return (
-        <div className='fixed top-0 left-0 flex w-full h-20 bg-linear-to-r from-[#090909] via-[#242424] to-[#111111] text-white border-b border-white/10 shadow-lg  items-center justify-between'>
+        <div className='app-header sticky top-0 z-50 flex w-full bg-linear-to-r from-[#090909] via-[#242424] to-[#111111] text-white border-b border-white/10 shadow-lg  items-center justify-between'>
 
-            <div className='flex m-2 p-2 gap-x-2'>
+            <div className='header-brand flex items-center gap-2'>
                 👩‍💻
-                <h1>DEV TINDER</h1>
+                <h1 className='whitespace-nowrap font-semibold'>DEV TINDER</h1>
             </div>
 
-            <div className='mr-10 flex items-center gap-x-8'>
+            <div className='header-actions flex items-center'>
 
-                <button  onClick={handleFeed} className='px-6 py-3 rounded-xl
+                <button  onClick={handleFeed} className='feed-nav-button rounded-xl
   bg-linear-to-r
   from-[#a89070] via-[#806849] to-[#665039]
   text-white font-semibold
@@ -80,15 +80,16 @@ const Header = () => {
                 {user && (
                     <div className='relative'>
 
+                        <button type='button' aria-label='Account menu' aria-expanded={showMenu} onClick={() => setShowMenu(prev => !prev)} className='rounded-full'>
                         <img
                             src={user.photoUrl}
                             alt={user.firstName}
                             className='w-12 h-12 rounded-full object-cover cursor-pointer'
-                            onClick={() => setShowMenu(prev => !prev)}
                         />
+                        </button>
 
                         {showMenu && (
-                            <div className='absolute right-0 top-14 bg-white text-black w-40 rounded-lg shadow-lg p-2 flex flex-col gap-2'>
+                            <div className='account-menu absolute right-0 top-14 z-50 bg-white text-black w-40 rounded-lg shadow-lg p-2 flex flex-col gap-2'>
 
                                 <button onClick={handleView}
                                     className='p-2 hover:bg-gray-200 rounded-md text-left'>

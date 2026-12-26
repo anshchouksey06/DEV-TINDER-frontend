@@ -1,1 +1,58 @@
 @import "tailwindcss";
+html, body, #root {
+  min-height: 100%;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-header {
+  min-height: 4.5rem;
+  padding: .75rem clamp(1rem, 4vw, 3rem);
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.header-actions { gap: clamp(.75rem, 3vw, 2rem); }
+.feed-nav-button { padding: .65rem 1.25rem; }
+.account-menu { max-width: calc(100vw - 2rem); }
+.app-footer { padding: .8rem 1rem; font-size: .875rem; }
+.auth-card { margin-block: clamp(1.5rem, 8vh, 5rem); width: min(100% - 2rem, 28rem); }
+.editor-page { min-height: calc(100dvh - 9rem); }
+.profile-photo { min-height: 24rem; }
+.feed-page { padding: 1.5rem 1rem 2.5rem; }
+.feed-photo { height: clamp(12rem, 48vw, 20rem); }
+.feed-card { overflow-wrap: anywhere; }
+
+@media (max-width: 639px) {
+  .app-header { min-height: 3.75rem; padding: .5rem .75rem; }
+  .header-brand { font-size: .875rem; gap: .35rem; }
+  .header-actions { gap: .65rem; }
+  .feed-nav-button { padding: .5rem .8rem; font-size: .875rem; }
+  .header-actions img { width: 2.5rem; height: 2.5rem; }
+  .account-menu { top: 3.2rem; }
+  .auth-card, .editor-card { padding: 1.25rem; }
+  .profile-photo { min-height: 14rem; }
+  .feed-page { padding-top: 1rem; }
+  .feed-photo { height: clamp(12rem, 65vw, 18rem); }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .auth-card { margin-block: 3rem; }
+  .feed-stack { max-width: 26rem; }
+}
+
+@media (max-width: 639px) {
+  .auth-card input, .editor-card input { font-size: 1rem; }
+}
+
+.app-footer { padding-bottom: max(.8rem, env(safe-area-inset-bottom)); }

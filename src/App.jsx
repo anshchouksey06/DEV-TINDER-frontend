@@ -45,9 +45,10 @@ export const App = () => {
 
     return (
         <BrowserRouter>
+          <div className="app-shell">
             <Header />
 
-            <main className="pt-20 pb-20 min-h-screen bg-black">
+            <main className="app-main bg-black">
                 <Routes>
                     <Route path="/" element={<Navigate to={user ? "/Body" : "/login"} replace />} />
                     <Route path="/login" element={user ? <Navigate to="/Body" replace /> : <LoginPage />} />
@@ -66,6 +67,7 @@ export const App = () => {
             </main>
 
             <Footer />
+          </div>
         </BrowserRouter>
     );
 };

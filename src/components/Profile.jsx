@@ -15,7 +15,7 @@ const Profile = () => {
   const { firstName, lastName, age, gender, skills = [], photoUrl } = user
 
   return (
-    <main className="min-h-screen 
+    <section className="
       bg-linear-to-br
       from-[#171717]
       via-[#262522]
@@ -29,9 +29,9 @@ const Profile = () => {
         <p className="mt-3 text-[#c4b5a5]/70">This is how other developers see you.</p>
       </div>
 
-      <article className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-[#78664f]/40 bg-linear-to-br from-[#a8a29e] via-[#78716c] to-[#57534e] shadow-xl md:grid-cols-[2fr_3fr]">
+      <article className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-[#78664f]/40 bg-linear-to-br from-[#d6d3d1] via-[#c4bdb5] to-[#a8a29e] shadow-xl md:grid-cols-[2fr_3fr]">
 
-        <div className="relative min-h-96 bg-[#57534e]">
+        <div className="profile-photo relative bg-[#57534e]">
           {photoUrl ? (
             <img
               src={photoUrl}
@@ -46,8 +46,8 @@ const Profile = () => {
           )}
         </div>
 
-        <div className="p-8 md:p-10">
-          <h2 className="wrap-break-word text-4xl font-bold capitalize text-[#1c1917]">
+        <div className="p-5 sm:p-8 md:p-10">
+          <h2 className="wrap-break-word text-3xl sm:text-4xl font-bold capitalize text-[#1c1917]">
             {firstName} {lastName}
           </h2>
 
@@ -79,7 +79,7 @@ const Profile = () => {
           )}
         </div>
       </article>
-    </main>
+    </section>
   )
 }
 

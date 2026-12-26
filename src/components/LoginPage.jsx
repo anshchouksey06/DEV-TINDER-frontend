@@ -65,7 +65,7 @@ const [Name,setName]=useState("");
 }
  
   return (
-    <div className="mx-auto mt-50 w-full max-w-md 
+    <div className="auth-card mx-auto w-full max-w-md
     
      bg-linear-to-br
   from-[#a8a29e]

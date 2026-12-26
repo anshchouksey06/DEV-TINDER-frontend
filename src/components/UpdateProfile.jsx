@@ -1,18 +1,21 @@
 import axios from 'axios';
 import React, { useState } from 'react'
 import { BASE_URL } from '../utils/constant';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { addUser } from '../utils/userSlice';
 
 const UpdateProfile =  () => {
-  console.log("hello from update profile ......");
-  const [updateName,setupdateName]=useState("");
-  const [updateLastName,setupdateLastName]=useState("");
-  const [updateAge,setupdateAge]=useState("");
-  const [updateAbout,setupdateAbout]=useState("");
-  const [updateImageurl,setupdateImageurl]=useState("");
-  const [updateSkills,setupdateSkills]=useState([""]);
-    const [updateGender,setupdateGender]=useState("");
+  const user = useSelector((state) => state.user);
+  const navigate = useNavigate();
+  const [message, setMessage] = useState('');
+  const [updateName,setupdateName]=useState(user?.firstName ?? "");
+  const [updateLastName,setupdateLastName]=useState(user?.lastName ?? "");
+  const [updateAge,setupdateAge]=useState(user?.age ?? "");
+  const [updateAbout,setupdateAbout]=useState(user?.about ?? "");
+  const [updateImageurl,setupdateImageurl]=useState(user?.photoUrl ?? "");
+  const [updateSkills,setupdateSkills]=useState((user?.skills ?? []).join(", "));
+    const [updateGender,setupdateGender]=useState(user?.gender ?? "");
   const dispatch=useDispatch();
   const handleProfileUpdate=async(updateName,updateLastName,updateAge,updateSkills,updateImageurl,updateAbout)=>{
     try{
@@ -22,17 +25,16 @@ const UpdateProfile =  () => {
       age:updateAge,
       gender:updateGender,
       photoUrl:updateImageurl,
-      skills:updateSkills,
+      skills:updateSkills.split(",").map((skill) => skill.trim()).filter(Boolean),
       about:updateAbout
     },{withCredentials:true});
-    console.log(res.data.user);
-dispatch(addUser(res.data.user));   
+
+dispatch(addUser(res.data.user));
+    setMessage('Profile updated successfully.');
     
     }
     catch(err){
-      console.log(err);
-        console.log("Error message:", err.response?.data);
-  console.log("Status:", err.response?.status);
+      setMessage(err.response?.data?.message || 'Unable to update profile. Please try again.');
     }
   }
   const handlesubmitbutton=(e)=>{
@@ -42,18 +44,10 @@ dispatch(addUser(res.data.user));
      )
      
   }
-  const handleclosebutton=()=>{
- setupdateName("");
-  setupdateLastName("");
-  setupdateAge("");
-  setupdateImageurl("");
-    setupdateAbout("");
-  setupdateSkills([""]);
-  }
   return (
-<div className="min-h-screen flex items-center justify-center bg-linear-to-br from-[#171717] via-[#262522] to-[#111111] p-5">
+<div className="editor-page flex items-center justify-center bg-linear-to-br from-[#171717] via-[#262522] to-[#111111] p-5">
 
-  <div className="w-full max-w-lg bg-linear-to-br from-[#a8a29e] via-[#78716c] to-[#57534e] border border-[#78664f]/50 rounded-2xl p-8 shadow-2xl">
+  <div className="editor-card w-full max-w-lg bg-linear-to-br from-[#d6d3d1] via-[#c4bdb5] to-[#a8a29e] border border-[#78664f]/50 rounded-2xl p-8 shadow-2xl">
 
     <h2 className="text-3xl font-bold text-[#211c18] text-center mb-2">
       Update Profile
@@ -63,6 +57,7 @@ dispatch(addUser(res.data.user));
       Update your personal information
     </p>
 
+    {message && <p role="status" className="text-[#211c18] mb-4">{message}</p>}
     <form  onSubmit={handlesubmitbutton} className="flex flex-col gap-5">
  
       <div>
@@ -128,7 +123,7 @@ dispatch(addUser(res.data.user));
         <input
           className="w-full p-3 rounded-lg bg-[#292524] border border-[#665039]/50 text-[#f5f0e8] placeholder-[#a8a29e] outline-none focus:border-[#a89070] focus:ring-2 focus:ring-[#a89070]/30 transition"
           value={updateSkills}
-          onChange={(e) => setupdateSkills(e.target.value.split(","))}
+          onChange={(e) => setupdateSkills(e.target.value)}
           type="text"
           placeholder="Enter your skills"
         />
@@ -159,7 +154,7 @@ dispatch(addUser(res.data.user));
         </button>
 
         <button
-          onClick={()=>handleclosebutton}
+          onClick={() => navigate("/profile")}
           type="button"
           className="flex-1 p-3 rounded-lg bg-[#292524] border border-[#a89070]/60 text-[#d6c5ad] hover:bg-[#44403c] hover:border-[#a89070] transition-all duration-300 cursor-pointer"
         >

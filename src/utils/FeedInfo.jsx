@@ -8,11 +8,11 @@ const FeedInfo = ({ user, isTop, onAction  ,onActionAccepted}) => {
   const { firstName, lastName, age, gender, photoUrl, skills, about } = user;
 
   return (
-    <div className="h-136 bg-gray-900 border border-gray-700 rounded-3xl shadow-2xl overflow-hidden">
+    <div className="feed-card bg-gray-900 border border-gray-700 rounded-3xl shadow-2xl overflow-hidden">
       {/* Photo with name */}
       <div className="relative">
         <img
-          className="w-full h-80 object-cover"
+          className="feed-photo w-full object-cover"
           src={photoUrl || DEFAULT_PHOTO}
           alt={firstName}
         />
@@ -26,7 +26,7 @@ const FeedInfo = ({ user, isTop, onAction  ,onActionAccepted}) => {
       </div>
 
       {/* Details */}
-      <div className="p-5 flex flex-col gap-3">
+      <div className="p-4 sm:p-5 flex flex-col gap-3">
         {about && <p className="text-gray-300 text-sm">{about}</p>}
 
         {skills?.length > 0 && (

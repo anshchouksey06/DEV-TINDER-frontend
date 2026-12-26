@@ -65,7 +65,7 @@ const Connections = () => {
   );
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#171717] via-[#262522] to-[#111111] text-[#f5f0e8] px-4 py-10 sm:px-8">
+    <div className="bg-linear-to-br from-[#171717] via-[#262522] to-[#111111] text-[#f5f0e8] px-4 py-10 sm:px-8">
 
       <div className="max-w-5xl mx-auto">
 
